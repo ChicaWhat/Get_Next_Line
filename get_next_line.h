@@ -6,7 +6,7 @@
 /*   By: carmegon <carmegon@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 10:54:20 by carmegon          #+#    #+#             */
-/*   Updated: 2025/06/12 19:08:33 by carmegon         ###   ########.fr       */
+/*   Updated: 2025/06/16 17:20:30 by carmegon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*read_line(int fd, char *str);
-char	*extract_line(char *stash);
-char	*update_line(char *stash);
+char	*ft_read_line(int fd, char *str);
+char	*ft_extract_line(char *stash);
+char	*ft_update_line(char *stash);
 char	*ft_strjoin(char *stash, char *str);
 size_t	ft_strlen(char *s);
 char	*ft_substr(char *stash, unsigned int start, size_t len);

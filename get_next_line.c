@@ -6,15 +6,13 @@
 /*   By: carmegon <carmegon@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/03 15:17:33 by carmegon          #+#    #+#             */
-/*   Updated: 2025/06/12 19:25:10 by carmegon         ###   ########.fr       */
+/*   Updated: 2025/06/16 17:52:20 by carmegon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//	The firts ft read the fd and start to include the info in the stash.
-
 #include "get_next_line.h"
 
-char	*read_line(int fd, char *stash)
+char	*ft_read_line(int fd, char *stash)
 {
 	char	*str;
 	ssize_t	bytes_read;
@@ -22,7 +20,8 @@ char	*read_line(int fd, char *stash)
 	if (!stash)
 	{
 		stash = malloc(1 * sizeof(char));
-		stash[0] = '\0';
+		
+		stash = "";
 		if (!stash)
 			return (ft_free(&stash));
 	}
@@ -33,8 +32,8 @@ char	*read_line(int fd, char *stash)
 		if (!str)
 			return (NULL);
 		bytes_read = read(fd, str, BUFFER_SIZE);
-		if (bytes_read < 0 || str[0] == '\0')
-			return (ft_free(&str), ft_free(&stash));
+		if (bytes_read < 0)
+			return (ft_free(&stash), ft_free(&str));
 		str[bytes_read] = '\0';
 		stash = ft_strjoin(stash, str);
 		ft_free(&str);
@@ -42,7 +41,7 @@ char	*read_line(int fd, char *stash)
 	return (stash);
 }
 
-char	*extract_line(char *stash)
+char	*ft_extract_line(char *stash)
 {
 	char	*line;
 	int		i;
@@ -62,12 +61,11 @@ char	*extract_line(char *stash)
 	{
 		ft_free(&stash);
 		ft_free(&line);
-		return (NULL);
 	}
 	return (line);
 }
 
-char	*update_line(char *stash)
+char	*ft_update_line(char *stash)
 {
 	char	*aux;
 	int		i;
@@ -87,7 +85,6 @@ char	*update_line(char *stash)
 	{
 		ft_free(&stash);
 		ft_free(&aux);
-		return (NULL);
 	}
 	ft_free(&stash);
 	return (aux);
@@ -100,29 +97,44 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stash = read_line(fd, stash);
+	stash = ft_read_line(fd, stash);
 	if (!stash || stash[0] == '\0')
 		return (ft_free(&stash));
-	line = extract_line(stash);
+	line = ft_extract_line(stash);
 	if (!line)
 		return (NULL);
-	stash = update_line(stash);
+	stash = ft_update_line(stash);
 	if (!stash)
 		return (NULL);
 	return (line);
 }
-/*int	main(void)
-{
-		int	fd;
-		char	*line;
 
-		fd = open("archivo.txt", O_RDONLY);
-		printf("%s", get_next_line(5));
-		while ((line = get_next_line(100)) != NULL)
-		{
-				printf("LÍNEA OBTENIDA DEL MAIN: %s]", line);
-				free(line);
-		}
-		close(fd);
-		return (0);
-}*/
+/* int	main(void)
+{
+	int		fd;
+	char	*line;
+
+	//fd = open("archivo.txt", O_RDONLY);
+	//fd = open("oneline.txt", O_RDONLY);
+	//fd = open("vacio.txt", O_RDONLY);
+	fd = open("peque.txt", O_RDONLY);
+	while ((line = get_next_line(fd)) != NULL)
+	{
+		printf("LÍNEA OBTENIDA DEL MAIN: %s]", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
+} */
+/* int main(void)
+{
+    char *line;
+
+    write(1, "Escribe algo (Ctrl + D para terminar):\n", 39);
+    while ((line = get_next_line(0)) != NULL)
+    {
+        printf(">> %s", line);
+        free(line);
+    }
+    return (0);
+} */
